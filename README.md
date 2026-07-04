@@ -27,7 +27,9 @@ Python · scikit-learn · pandas · NumPy · matplotlib · seaborn
 
 `ExtraaLearn.csv` — 4,612 leads with 15 attributes (interaction source, time spent on
 the website, activity level, and more) and a binary conversion target. The dataset is
-not tracked in this repository; place it at `data/ExtraaLearn.csv` to run the notebook.
+**not tracked** in this repository. To try it yourself, download it from
+[Kaggle](https://www.kaggle.com/datasets/ajinkyachouthai/extraalearn) and place it at
+`data/ExtraaLearn.csv`.
 
 ## Getting started
 
