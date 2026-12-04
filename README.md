@@ -1,41 +1,28 @@
-# Customer Conversion Prediction
+# Lead Conversion Prediction
 
 > Case study from the MIT IDSS Data Science & Machine Learning program.
 
-A machine-learning project that predicts which sales leads are most likely to convert
-into paid customers for **ExtraaLearn**, an EdTech startup. Identifying high-potential
-leads lets the business allocate its sales and marketing resources more effectively.
+Predicting which sales leads will become paying customers for ExtraaLearn, an EdTech company, so the sales team can focus on the most promising leads.
 
-## Objective
+## Results
 
-- Build a classification model to identify leads likely to convert to paid customers.
-- Find the factors that drive lead conversion.
-- Build a profile of the leads most likely to convert.
+- A **tuned random forest** found **85% of converting leads** (recall) on held-out data, with 84% accuracy.
+- **Most important factors:** time spent on the website, first contact through the website rather than the mobile app, profile completion, and page views per visit.
+- **Recommendations:** target engaged leads (those who spend more time on the website) with extra offers, track page views per visit, and personalize outreach by age and occupation. Referrals convert well but bring in only 2% of leads.
 
 ## Approach
 
-- **EDA** — univariate and bivariate analysis of lead attributes and conversion.
-- **Preprocessing** — encoding categorical features and preparing the model matrix.
-- **Models** — a Decision Tree and a Random Forest classifier, with pruning / tuning
-  and a comparison of their performance.
-- **Interpretation** — feature importances driving conversion, plus actionable insights
-  and business recommendations.
+1. **EDA** on 4,612 leads with 15 attributes (occupation, first interaction channel, website activity, media exposure).
+2. **Decision tree:** the default tree overfit (100% training accuracy), so I pruned it with a grid search over depth, leaf nodes, and minimum split size.
+3. **Random forest:** tuned with a grid search, prioritizing recall, because missing a likely customer costs more than contacting an unlikely one.
 
-## Tech stack
+## Run it
 
-Python · scikit-learn · pandas · NumPy · matplotlib · seaborn
-
-## Dataset
-
-`ExtraaLearn.csv` — 4,612 leads with 15 attributes (interaction source, time spent on
-the website, activity level, and more) and a binary conversion target. The dataset is
-**not tracked** in this repository. To try it yourself, download it from
-[Kaggle](https://www.kaggle.com/datasets/ajinkyachouthai/extraalearn) and place it at
-`data/ExtraaLearn.csv`.
-
-## Getting started
+Download `ExtraaLearn.csv` from [Kaggle](https://www.kaggle.com/datasets/ajinkyachouthai/extraalearn) into `data/`, then:
 
 ```bash
 pip install -r requirements.txt
-jupyter notebook "Potential Customers Prediction.ipynb"
+jupyter notebook lead_conversion_prediction.ipynb
 ```
+
+Python · pandas · scikit-learn · matplotlib · seaborn
