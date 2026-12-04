@@ -1,5 +1,7 @@
 # Customer Conversion Prediction
 
+> Case study from the MIT IDSS Data Science & Machine Learning program.
+
 A machine-learning project that predicts which sales leads are most likely to convert
 into paid customers for **ExtraaLearn**, an EdTech startup. Identifying high-potential
 leads lets the business allocate its sales and marketing resources more effectively.
